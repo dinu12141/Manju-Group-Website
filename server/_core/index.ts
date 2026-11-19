@@ -75,20 +75,7 @@ async function startServer() {
     ...(ENV.clientOrigin ? [ENV.clientOrigin] : []),
   ];
   app.use(
-    cors({
-      origin: (origin, cb) => {
-        if (
-          !origin ||
-          allowedOrigins.includes(origin) ||
-          origin.endsWith("manjugroup.lk") ||
-          origin.endsWith("vercel.app")
-        ) {
-          return cb(null, true);
-        }
-        cb(new Error("CORS: origin not allowed"));
-      },
-      credentials: true,
-    })
+    cors({ origin: true, credentials: true })
   );
 
   // Body size capped at 1 MB — no file upload path uses this endpoint (finding #25)
@@ -153,3 +140,4 @@ async function startServer() {
 }
 
 startServer().catch(console.error);
+

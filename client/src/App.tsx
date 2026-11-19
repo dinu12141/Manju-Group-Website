@@ -25,6 +25,9 @@ const NewsDetail = lazy(() => import("./pages/NewsDetail"));
 import Account from "./pages/Account";
 const OrderDetail = lazy(() => import("./pages/OrderDetail"));
 const Admin = lazy(() => import("./pages/Admin"));
+const AdminTracking = lazy(() => import("./pages/AdminTracking"));
+const TrackCheckin = lazy(() => import("./pages/TrackCheckin"));
+const SparePartsCatalog = lazy(() => import("./pages/SparePartsCatalog"));
 const NotFound = lazy(() => import("./pages/NotFound"));
 
 function PageLoading() {
@@ -74,6 +77,13 @@ function Router() {
             {params => <OrderDetail params={params as { id: string }} />}
           </Route>
           <Route path="/admin" component={Admin} />
+          <Route path="/admin/tracking" component={AdminTracking} />
+          <Route path="/track/:token">
+            {params => <TrackCheckin params={params as { token: string }} />}
+          </Route>
+          <Route path="/spare-parts-catalog" component={SparePartsCatalog} />
+          <Route path="/catalogs/spare-parts" component={SparePartsCatalog} />
+          <Route path="/price-list" component={SparePartsCatalog} />
           <Route path="/404" component={NotFound} />
           <Route component={NotFound} />
         </Switch>

@@ -30,6 +30,7 @@ const NAV_COLUMNS = [
       { label: "Smart TVs", href: "/products?categoryId=2" },
       { label: "Air Conditioners", href: "/products?categoryId=3" },
       { label: "Water Purifiers", href: "/products?categoryId=4" },
+      { label: "RO Spare Parts (25% OFF)", href: "/spare-parts-catalog" },
     ],
   },
   {

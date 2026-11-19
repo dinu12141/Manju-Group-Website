@@ -1437,6 +1437,18 @@ export default function Admin() {
           externalUrl: "/locations",
           keywords: "public customer website preview directory islandwide",
         },
+        {
+          id: "tracking" as const,
+          title: "Sales Officer Live GPS Tracking",
+          description: "Generate WhatsApp tracking links, stream live GPS officer positions on Leaflet Map, inspect visit logs",
+          badge: "Live GPS 📡",
+          badgeColor: "bg-emerald-500/15 text-emerald-700 border-emerald-500/30",
+          icon: Navigation,
+          iconBg: "bg-emerald-500/10 text-emerald-600 border-emerald-500/20",
+          isExternal: true,
+          externalUrl: "/admin/tracking",
+          keywords: "tracking sales officer gps whatsapp realtime live location field visit",
+        },
       ],
     },
     {
@@ -1958,6 +1970,14 @@ export default function Admin() {
               { id: "tools", label: "cPanel Tools (Home)", icon: Grid, badge: "Home" },
               { id: "dashboard", label: "Executive Dashboard", icon: LayoutDashboard },
               {
+                id: "tracking",
+                label: "Sales GPS Tracking",
+                icon: Navigation,
+                badge: "Live 📡",
+                isLink: true,
+                href: "/admin/tracking",
+              },
+              {
                 id: "showrooms",
                 label: "Showroom Network cPanel",
                 icon: MapPin,
@@ -2025,7 +2045,13 @@ export default function Admin() {
               return (
                 <button
                   key={tab.id}
-                  onClick={() => setActiveTab(tab.id as AdminTab)}
+                  onClick={() => {
+                    if ((tab as any).isLink && (tab as any).href) {
+                      window.location.href = (tab as any).href;
+                    } else {
+                      setActiveTab(tab.id as AdminTab);
+                    }
+                  }}
                   className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
                     isActive
                       ? "bg-[#0F172A] text-white border-l-4 border-l-[#FF6C2C] shadow-sm"

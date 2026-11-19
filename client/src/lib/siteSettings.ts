@@ -32,8 +32,8 @@ export interface SiteBankDetails {
 
 export const DEFAULT_CONTACTS: SiteContacts = {
   hotline: "+94 11 234 5678",
-  supportPhone: "+94 77 123 4567",
-  whatsappNumber: "+94 77 123 4567",
+  supportPhone: "+94 71 746 2205",
+  whatsappNumber: "+94 71 746 2205",
   whatsappMessage:
     "Hello Manju Group, I would like to inquire about your products.",
   email: "info@manjugroup.lk",

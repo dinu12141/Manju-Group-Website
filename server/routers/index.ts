@@ -16,6 +16,7 @@ import { contactRouter } from "./contact";
 import { adminRouter } from "./admin";
 import { aiRouter } from "./ai";
 import { catalogsRouter } from "./catalogs";
+import { trackingRouter } from "./tracking";
 import { TRPCError } from "@trpc/server";
 
 export const appRouter = router({
@@ -40,6 +41,7 @@ export const appRouter = router({
   admin: adminRouter,
   ai: aiRouter,
   catalogs: catalogsRouter,
+  tracking: trackingRouter,
 });
 
 export type AppRouter = typeof appRouter;

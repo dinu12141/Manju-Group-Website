@@ -126,6 +126,7 @@ export default function Header() {
   const navLinks = [
     { href: "/", label: "Home", exact: true },
     { href: "/products", label: "Products" },
+    { href: "/spare-parts-catalog", label: "Spare Parts" },
     { href: "/brands", label: "Brands" },
     { href: "/about", label: "About Us" },
     { href: "/locations", label: "Showrooms" },
