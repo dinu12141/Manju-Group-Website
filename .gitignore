@@ -119,3 +119,8 @@ client/public/__manus__/version.json
 
 .vercel
 .env*
+
+# Data exports
+Product Catalog/CloudARM_All_Customers.xlsx
+*.xlsx
+!Product Catalog/Cash Repair price list 2026.07.20 (2).xlsx
