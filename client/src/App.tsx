@@ -1,13 +1,15 @@
 import { lazy, Suspense, useEffect } from "react";
 import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
-import { Route, Switch } from "wouter";
+import { Route, Switch, useLocation } from "wouter";
 import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
 import { CartProvider } from "./contexts/CartContext";
 import { WishlistProvider } from "./contexts/WishlistContext";
 import Home from "./pages/Home";
 import ScrollToTop from "./components/ScrollToTop";
+import Snowfall from "./components/Snowfall";
+import SantaSleighRide from "./components/SantaSleighRide";
 
 // Dynamic code-split pages for blazing fast initial load
 const Products = lazy(() => import("./pages/Products"));
@@ -39,9 +41,19 @@ function PageLoading() {
 }
 
 function Router() {
+  const [location] = useLocation();
+  const hideSnowfall =
+    location.startsWith("/admin") || location.startsWith("/track");
+
   return (
     <>
       <ScrollToTop />
+      {!hideSnowfall && (
+        <>
+          <Snowfall />
+          <SantaSleighRide />
+        </>
+      )}
       <Suspense fallback={<PageLoading />}>
         <Switch>
           <Route path="/" component={Home} />
